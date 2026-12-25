@@ -1,0 +1,25 @@
+name: Compilar Dragon VST3
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v7
+
+      - name: Configurar
+        run: cmake -S . -B build -A x64
+
+      - name: Compilar
+        run: cmake --build build --config Release --parallel
+
+      - name: Guardar el plugin
+        uses: actions/upload-artifact@v7
+        with:
+          name: Dragon-VST3
+          path: build/**/*.vst3
+          if-no-files-found: error
